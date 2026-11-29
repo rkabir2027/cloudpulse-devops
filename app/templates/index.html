@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CloudPulse Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>CloudPulse</h1>
+        <p>Infrastructure & Reliability Platform</p>
+    </header>
+
+    <main>
+        <h2>Application Overview</h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Application Health</h3>
+                <p class="healthy">Healthy</p>
+            </div>
+
+            <div class="card">
+                <h3>Application Version</h3>
+                <p>{{ version }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Environment</h3>
+                <p>{{ environment }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Process Uptime</h3>
+                <p>{{ uptime }} seconds</p>
+            </div>
+
+        </div>
+
+        <section class="services">
+            <h2>Application Services</h2>
+
+            <p>Web Application — Responding</p>
+
+            <p>
+                Health API —
+                <a href="/health">Check Health</a>
+            </p>
+
+            <p>Runtime — Python / Flask</p>
+        </section>
+
+    </main>
+
+    <footer>
+        CloudPulse | DevOps · Platform Engineering · SRE
+    </footer>
+
+</body>
+</html>
