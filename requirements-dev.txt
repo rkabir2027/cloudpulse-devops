@@ -1,0 +1,6 @@
+
+# This separates runtime dependencies from testing dependencies. 
+# We will improve dependency locking later to ensure fully reproducible builds.
+
+-r requirements.txt
+pytest
