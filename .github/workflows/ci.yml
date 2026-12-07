@@ -1,0 +1,60 @@
+name: CloudPulse CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: Test and Build CloudPulse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run automated tests
+        run: python -m pytest -v
+
+      - name: Build Docker image
+        run: docker build -t cloudpulse:ci .
+
+      - name: Start Docker container
+        run: |
+          docker run -d \
+            --name cloudpulse-ci \
+            -p 127.0.0.1:5000:5000 \
+            cloudpulse:ci
+
+      - name: Verify container health
+        run: |
+          curl --fail --silent --show-error \
+            --retry 10 \
+            --retry-delay 3 \
+            --retry-connrefused \
+            http://127.0.0.1:5000/health
+
+      - name: Display container logs
+        if: always()
+        run: docker logs cloudpulse-ci || true
+
+      - name: Clean up container
+        if: always()
+        run: docker rm -f cloudpulse-ci || true
